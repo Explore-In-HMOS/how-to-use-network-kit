@@ -35,7 +35,7 @@ The goal is to ensure stable, secure, and bug-free networking in HarmonyOS appli
 # Tech Stack
 
 - **Languages**: ArkTS/ArkUI
-- **Frameworks**: HarmonyOS SDK 5.0.0.25
+- **Frameworks**: HarmonyOS SDK 5.1.0(18)
 - **Tools**: DevEco Studio 5.0.1.403
 - **Libraries**:
     - `@kit.ArkUI`
@@ -46,31 +46,30 @@ The goal is to ensure stable, secure, and bug-free networking in HarmonyOS appli
 
 ```
 entry/src/main/ets/
-
 |---entryability
 | |---EntryAbility.ets
 |---entrybackupability
-| |---EntryBackupAbility.ets  
-|---ui
-| |---pages
-| | |---Index.ets
-| | |---HttpPage.ets
-| | |---TcpSocket.ets
-| | |---WebSocket.ets
-| | 
-| |---utils
-| | |---PermissionUtils.ets
-| | 
-| 
-
+| |---EntryBackupAbility.ets
+|---pages
+| |---Index.ets
+| |---HttpPage.ets
+| |---TcpSocket.ets
+| |---WebSocket.ets
+|---utils
+| |---PermissionsUtil.ets
 ```
 
 # Constraints and Restrictions
 ## Supported Devices
 - Huawei Watch 5
 
-# LICENSE
+## Limitations
+- The tests use public echo servers (jsonplaceholder.typicode.com, echo.websocket.org, tcpbin.com), so the watch needs internet access.
+- Set `bindAddress` in `TcpSocket.ets` to the watch's local IP address before running the TCP test.
+- Set `streamByteUrl` in `HttpPage.ets` to a URL that returns a large response before running the streaming test.
 
-ArcList is distributed under the terms of the MIT License.
+# License
+
+**How To Use Network Kit** is distributed under the terms of the MIT License.
 See the [LICENSE](/LICENSE) for more information.
 

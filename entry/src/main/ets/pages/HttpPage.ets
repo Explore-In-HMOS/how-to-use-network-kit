@@ -29,9 +29,12 @@ struct HttpPage {
       this.appendLog(`✅Upload Progress: ${progress.sendSize}/${progress.totalSize}`);
     });
 
+    const url = `https://${this.getUIContext().getHostContext()!.resourceManager.getStringByNameSync('url')}`;
+    this.appendLog(`Requesting ${url}`);
+
     // Send HTTP GET Request
     httpRequest.request(
-      `https:// + ${$r('app.string.url')}`,
+      url,
       {
         method: http.RequestMethod.GET,
         header: {
@@ -44,7 +47,7 @@ struct HttpPage {
         if (err) {
           this.appendLog(`❌Request error: ${JSON.stringify(err)}` );
         } else {
-          this.appendLog(`❌Status Code: ${ data.responseCode}`);
+          this.appendLog(`✅Status Code: ${data.responseCode}`);
           this.appendLog(`✅Response Body: ${data.result}`);
         }
 

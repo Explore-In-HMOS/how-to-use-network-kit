@@ -1,5 +1,8 @@
-import { socket } from '@kit.NetworkKit';
+import { connection, socket } from '@kit.NetworkKit';
 import { BusinessError } from '@kit.BasicServicesKit';
+
+const TCP_HOST: string = 'tcpbin.com';
+const TCP_PORT: number = 4242;
 
 @Builder
 export function TcpSocketTestPageBuilder() {
@@ -56,22 +59,33 @@ struct TcpSocketTestPage {
 
       this.appendLog('🔗 Bound to local port');
 
-      const remoteAddress: socket.NetAddress = {
-        address: 'tcpbin.com',
-        port: 4242
-      };
+      connection.getAddressesByName(TCP_HOST).then((addresses: connection.NetAddress[]) => {
+        if (addresses.length === 0) {
+          this.appendLog(`❌ No IP address found for ${TCP_HOST}`);
+          return;
+        }
+        const ipv4 = addresses.find((item: connection.NetAddress) => item.family === 1);
+        const target = ipv4 !== undefined ? ipv4 : addresses[0];
 
-      const connectOptions: socket.TCPConnectOptions = {
-        address: remoteAddress,
-        timeout: 6000
-      };
+        const remoteAddress: socket.NetAddress = {
+          address: target.address,
+          port: TCP_PORT
+        };
 
-      this.appendLog('🌐 Connecting to tcpbin.com:4243 ...');
+        const connectOptions: socket.TCPConnectOptions = {
+          address: remoteAddress,
+          timeout: 6000
+        };
 
-      this.tcp.connect(connectOptions).then(() => {
-        this.appendLog('➡️ Connect initiated');
-      }).catch((err: BusinessError) => {
-        this.appendLog(`❌ Connect failed: ${JSON.stringify(err)}`);
+        this.appendLog(`🌐 Connecting to ${TCP_HOST} (${target.address}):${TCP_PORT} ...`);
+
+        this.tcp.connect(connectOptions).then(() => {
+          this.appendLog('➡️ Connect initiated');
+        }).catch((connectErr: BusinessError) => {
+          this.appendLog(`❌ Connect failed: ${JSON.stringify(connectErr)}`);
+        });
+      }).catch((dnsErr: BusinessError) => {
+        this.appendLog(`❌ DNS lookup failed for ${TCP_HOST}: ${JSON.stringify(dnsErr)}`);
       });
     });
   }
